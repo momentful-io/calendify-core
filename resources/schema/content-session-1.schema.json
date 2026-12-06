@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:content-session:1",
+  "title": "content-session initial payload",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:content-session:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "track": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "format": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "recordingUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        },
+        "extensions": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 96,
+            "pattern": "^[a-z][a-z0-9_-]*\\.[a-z][a-z0-9_.-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^urn:[a-z0-9][a-z0-9:._-]+:[1-9][0-9]*$"
+              },
+              "data": {}
+            },
+            "required": [
+              "schema",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "maxProperties": 16
+        },
+        "statusMessage": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

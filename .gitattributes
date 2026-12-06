@@ -1,0 +1,16 @@
+# Keep development files out of Composer dist archives (GitHub zipballs used by Packagist).
+/.github                export-ignore
+/examples               export-ignore
+/tests                  export-ignore
+/.gitattributes         export-ignore
+/.gitignore             export-ignore
+/AGENTS.md              export-ignore
+/.php-cs-fixer.dist.php export-ignore
+/composer.lock          export-ignore
+/phpmd.xml              export-ignore
+/phpstan.neon           export-ignore
+/phpunit.ci.xml.dist    export-ignore
+/phpunit.xml.dist       export-ignore
+
+# Store text files with LF line endings.
+* text=auto eol=lf

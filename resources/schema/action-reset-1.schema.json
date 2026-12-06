@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:action-reset:1",
+  "type": "object",
+  "properties": {
+    "schema": {"const": "urn:calendify:payload:action-reset:1"},
+    "data": {"type": "object", "properties": {}, "additionalProperties": false}
+  },
+  "required": ["schema", "data"],
+  "additionalProperties": false
+}

@@ -1,0 +1,73 @@
+name: Core fast checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly: new releases of allowed dependency versions (for example a new Symfony minor) are tested early.
+    - cron: '17 4 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: core-${{ github.workflow }}-${{ github.event.pull_request.head.repo.full_name || github.repository }}-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Selected unit/smoke + static checks only. SQL, installation and minimum-runtime checks are release-only.
+    # The lowest and highest jobs test the minimum and the newest versions that composer.json allows.
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: '8.4'
+          - php: '8.5'
+          - php: '8.4'
+            dependencies: lowest
+          - php: '8.6'
+            dependencies: highest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: intl, mbstring, pdo_mysql, pdo_sqlite, sodium, xmlwriter, timezonedb-2026.5, gd, exif, curl
+          coverage: none
+          tools: composer:v2
+        env:
+          update: 'true'
+      - name: Verify selected PHP branch
+        env:
+          EXPECTED_PHP: ${{ matrix.php }}
+        run: |
+          php -r '$expected = getenv("EXPECTED_PHP"); $actual = PHP_VERSION; if (PHP_MAJOR_VERSION.".".PHP_MINOR_VERSION !== $expected) { fwrite(STDERR, "Unexpected PHP runtime: ".$actual.PHP_EOL); exit(1); } echo $actual.PHP_EOL;'
+      - name: Install locked dependencies
+        if: ${{ !matrix.dependencies }}
+        run: composer install --prefer-dist --no-interaction --no-progress
+      - name: Install lowest allowed dependencies
+        if: matrix.dependencies == 'lowest'
+        run: composer update --prefer-lowest --prefer-stable --prefer-dist --no-interaction --no-progress
+      - name: Install newest allowed dependencies
+        if: matrix.dependencies == 'highest'
+        # PHPMD (pdepend) does not support Symfony 8 yet; this job runs no PHPMD.
+        run: |
+          composer remove --dev phpmd/phpmd --no-update --no-interaction
+          composer update --prefer-stable --prefer-dist --no-interaction --no-progress
+      - name: Measured database-free checks
+        if: ${{ !matrix.dependencies }}
+        run: composer ci
+      - name: Unit and architecture tests with the lowest or newest allowed dependencies
+        if: ${{ matrix.dependencies }}
+        run: composer test && composer test:architecture
+      - name: Static analysis with the newest allowed dependencies
+        if: matrix.dependencies == 'highest'
+        run: composer analyse
+      - name: Save fast-check results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: fast-checks-${{ matrix.php }}-${{ matrix.dependencies || 'locked' }}
+          path: .phpunit.cache/ci
+          include-hidden-files: true
+          if-no-files-found: warn

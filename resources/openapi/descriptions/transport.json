@@ -1,0 +1,8 @@
+{
+  "security.bearer.description": "Short-lived Core access token. Current account/family or credential scope and roles apply to every operation.",
+  "security.privateFeed.description": "Scoped read-only feed credential; never an account/API bearer. Keep out of URLs/logs. Current issuer and source policy still apply.",
+  "ownership.read.description": "Private current ownership metadata or named-party consent offers. Requires a current human bearer. Editors, historical creators and unrelated administrators are not co-owners. Inaccessible resources return 404. Commands carry explicit ownership/resource or offer versions in their body; no entity precondition header is accepted. Responses are private/no-store.",
+  "problem.response": "Controlled problem response with no private diagnostics",
+  "headers.IfMatch.catalogue": "Copy one strong ETag from the current catalogue read or preceding successful write. Core checks only the carried aggregate revision, independently of response format; stale conditions return 412.",
+  "headers.IfMatch.aggregate": "Send one explicit strong aggregate ETag from a current read or preceding successful write. The write condition is independent of the field and JSON/XML format; a read token additionally carries a representation digest that is not another write precondition. Core rechecks current permissions and the locked aggregate revision; missing conditions return 428 and stale or nonmatching conditions412. No wildcard, weak or multiple tags. Success returns the next ETag and canonical Content-Location."
+}

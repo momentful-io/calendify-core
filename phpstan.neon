@@ -1,0 +1,16 @@
+parameters:
+    level: 8
+    paths:
+        - src
+        - migrations
+        - config
+        - tests
+        - examples
+        - .php-cs-fixer.dist.php
+    excludePaths:
+        analyseAndScan:
+            - examples/*/vendor/*
+            - examples/*/var/*
+    scanFiles:
+        - vendor/symfony/dependency-injection/Loader/Configurator/ContainerConfigurator.php
+    tmpDir: /tmp/calendify-core-phpstan

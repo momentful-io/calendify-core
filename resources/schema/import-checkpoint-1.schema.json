@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:import-checkpoint:1",
+  "title": "import-checkpoint initial payload",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:import-checkpoint:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "importerKey": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.:-]{0,95}$",
+          "maxLength": 96
+        },
+        "formatVersion": {
+          "const": 1
+        },
+        "manifestHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "normalizationHash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "initialSourceVersion": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "maxLength": 20
+        },
+        "sourceVersion": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$",
+          "maxLength": 20
+        },
+        "nextGraph": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "graphCount": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10000
+        },
+        "inputComplete": {
+          "type": "boolean"
+        },
+        "continuation": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "warnings": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 2,
+          "items": {
+            "enum": [
+              "visibility.inherited",
+              "visibility.inheritance_skipped"
+            ]
+          }
+        }
+      },
+      "required": [
+        "importerKey",
+        "formatVersion",
+        "manifestHash",
+        "normalizationHash",
+        "initialSourceVersion",
+        "sourceVersion",
+        "nextGraph",
+        "graphCount",
+        "inputComplete",
+        "continuation"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

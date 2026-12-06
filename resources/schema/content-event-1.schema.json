@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:content-event:1",
+  "title": "content-event initial payload",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:content-event:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "subtitle": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "statusMessage": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "ticketUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        },
+        "recordingUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        },
+        "streamUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        },
+        "freeTextPeople": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "maxItems": 100
+        },
+        "accessibilityNotes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "extensions": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 96,
+            "pattern": "^[a-z][a-z0-9_-]*\\.[a-z][a-z0-9_.-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^urn:[a-z0-9][a-z0-9:._-]+:[1-9][0-9]*$"
+              },
+              "data": {}
+            },
+            "required": [
+              "schema",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "maxProperties": 16
+        },
+        "locationType": {
+          "type": "string",
+          "enum": [
+            "physical",
+            "virtual",
+            "physicalAndVirtual"
+          ]
+        },
+        "virtualLocationName": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "virtualLocationUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri",
+          "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\s]+(?:[/?#][^\\s]*)?$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

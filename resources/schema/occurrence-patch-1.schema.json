@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:occurrence-patch:1",
+  "title": "occurrence-patch persisted payload v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:occurrence-patch:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "time": {
+          "type": "object",
+          "properties": {
+            "shape": {
+              "enum": [
+                "date",
+                "unknown",
+                "zoned"
+              ]
+            },
+            "startDate": {
+              "type": "string",
+              "maxLength": 10,
+              "format": "date"
+            },
+            "endDate": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 10,
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "localStart": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "localEnd": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 26
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "timezone": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "fold": {
+              "enum": [
+                "earlier",
+                "later",
+                "reject"
+              ]
+            },
+            "endFold": {
+              "enum": [
+                "earlier",
+                "later",
+                "reject"
+              ]
+            },
+            "gap": {
+              "enum": [
+                "skip",
+                "reject"
+              ]
+            },
+            "durationMode": {
+              "enum": [
+                "wall",
+                "elapsed"
+              ]
+            }
+          },
+          "required": [
+            "shape"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "shape": {
+                    "const": "zoned"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "localStart",
+                  "timezone",
+                  "fold",
+                  "endFold",
+                  "gap",
+                  "durationMode"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "startDate"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "endDate"
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "shape": {
+                    "enum": [
+                      "date",
+                      "unknown"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "startDate"
+                ],
+                "not": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "localStart"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "localEnd"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "timezone"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "texts": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 35,
+            "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          },
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 255
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "summary": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 10000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "body": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 200000
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "maxProperties": 32
+        },
+        "media": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "assetId": {
+                "type": "string",
+                "maxLength": 36,
+                "minLength": 36,
+                "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+              },
+              "slot": {
+                "type": "string",
+                "maxLength": 96
+              },
+              "locale": {
+                "type": "string",
+                "maxLength": 35,
+                "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+              },
+              "alt": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "caption": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 4000
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "assetId",
+              "slot",
+              "locale"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "roomId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trackId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "formatId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 36,
+              "minLength": 36,
+              "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "attributes": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "type": "string",
+              "maxLength": 160,
+              "pattern": "^urn:[a-z0-9][a-z0-9:._-]+:[1-9][0-9]*$"
+            },
+            "data": {}
+          },
+          "required": [
+            "schema",
+            "data"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

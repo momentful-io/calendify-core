@@ -1,0 +1,1467 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:response:calendar-page:1",
+  "$ref": "#/$defs/CalendarPage",
+  "$defs": {
+    "CalendarPage": {
+      "type": "object",
+      "properties": {
+        "calendar": {
+          "$ref": "#/$defs/CalendarPublication"
+        },
+        "window": {
+          "type": "object",
+          "properties": {
+            "dateFrom": {
+              "type": "string",
+              "format": "date"
+            },
+            "dateUntil": {
+              "type": "string",
+              "format": "date"
+            },
+            "timezone": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "locale": {
+              "type": "string",
+              "maxLength": 35
+            }
+          },
+          "required": [
+            "dateFrom",
+            "dateUntil",
+            "timezone",
+            "locale"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/CalendarItem"
+          },
+          "xml": {
+            "name": "items",
+            "wrapped": true
+          }
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filterOptions": {
+          "$ref": "#/$defs/CalendarFilterOptions"
+        },
+        "temporalFilter": {
+          "type": "string",
+          "enum": [
+            "all",
+            "not_past",
+            "past",
+            "live"
+          ]
+        },
+        "dayCounts": {
+          "type": "array",
+          "maxItems": 396,
+          "items": {
+            "$ref": "#/$defs/CalendarDayCount"
+          },
+          "description": "Present only when dayCounts=1 was requested; complete admitted viewer-window counts, including explicit zero days. Recomputed under current rights and selection."
+        }
+      },
+      "required": [
+        "calendar",
+        "window",
+        "items",
+        "nextCursor"
+      ],
+      "additionalProperties": false,
+      "xml": {
+        "name": "calendarPage"
+      }
+    },
+    "CalendarItem": {
+      "type": "object",
+      "properties": {
+        "target": {
+          "type": "object",
+          "properties": {
+            "publicationId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "seriesId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "originalKey": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 160
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "runId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "placementPath": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 295
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "publicationId",
+            "seriesId",
+            "originalKey",
+            "runId",
+            "placementPath"
+          ],
+          "additionalProperties": false
+        },
+        "time": {
+          "$ref": "#/$defs/CalendarTime"
+        },
+        "publication": {
+          "$ref": "#/$defs/CalendarPublication"
+        },
+        "temporalState": {
+          "type": "string",
+          "enum": [
+            "past",
+            "future",
+            "live",
+            "current",
+            "unknown"
+          ]
+        }
+      },
+      "required": [
+        "target",
+        "time",
+        "publication"
+      ],
+      "additionalProperties": false,
+      "xml": {
+        "name": "item"
+      }
+    },
+    "CalendarPublication": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "type": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "typeAvailable": {
+          "type": "boolean"
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "body": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "textLocales": {
+          "type": "object",
+          "maxProperties": 3,
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 35
+          }
+        },
+        "eventStatus": {
+          "anyOf": [
+            {
+              "enum": [
+                "tentative",
+                "scheduled",
+                "postponed",
+                "rescheduled",
+                "movedOnline",
+                "cancelled"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "spokenLocale": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 35
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalendarPublisher"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capabilities": {
+          "type": "object",
+          "properties": {
+            "media": {
+              "type": "boolean"
+            },
+            "facets": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "media",
+            "facets"
+          ],
+          "additionalProperties": false
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "label": {
+              "type": "string"
+            },
+            "street": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "postalCode": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "city": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "region": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "country": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "label"
+          ],
+          "additionalProperties": false
+        },
+        "liveStreamUrl": {
+          "type": "string",
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "cover": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalendarCover"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "visibility": {
+          "anyOf": [
+            {
+              "enum": [
+                "public",
+                "registered",
+                "private"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subscriberCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locationType": {
+          "type": "string",
+          "enum": [
+            "physical",
+            "virtual",
+            "physicalAndVirtual"
+          ],
+          "description": "Known supported builtin event attendance mode. The assigned physical location remains separate and is not erased by selecting virtual."
+        },
+        "virtualLocationName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "virtualLocationUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "maxLength": 2048
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "version",
+        "typeAvailable",
+        "title",
+        "summary",
+        "body",
+        "textLocales",
+        "eventStatus",
+        "spokenLocale",
+        "publisher",
+        "capabilities",
+        "cover",
+        "categories",
+        "visibility",
+        "subscriberCount"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarPublisher": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "visibility": {
+          "enum": [
+            "private",
+            "registered",
+            "public"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "visibility",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarTime": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "enum": [
+            "date",
+            "unknown",
+            "zoned"
+          ]
+        },
+        "start_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_date": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "start_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}$",
+              "description": "UTC, with exactly six fractional second digits."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end_utc": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}$",
+              "description": "UTC, with exactly six fractional second digits."
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "shape",
+        "start_date",
+        "end_date",
+        "start_utc",
+        "end_utc"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "properties": {
+            "shape": {
+              "const": "date"
+            },
+            "start_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "end_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "start_utc": {
+              "type": "null"
+            },
+            "end_utc": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "shape": {
+              "const": "unknown"
+            },
+            "start_date": {
+              "type": "string",
+              "format": "date"
+            },
+            "start_utc": {
+              "type": "null"
+            },
+            "end_utc": {
+              "type": "null"
+            }
+          }
+        },
+        {
+          "properties": {
+            "shape": {
+              "const": "zoned"
+            },
+            "start_date": {
+              "type": "null"
+            },
+            "end_date": {
+              "type": "null"
+            },
+            "start_utc": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{6}$",
+              "description": "UTC, with exactly six fractional second digits."
+            }
+          }
+        }
+      ]
+    },
+    "CalendarFilterOptions": {
+      "type": "object",
+      "properties": {
+        "tracks": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "formats": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "locations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "tracks",
+        "formats",
+        "rooms",
+        "languages"
+      ],
+      "additionalProperties": false
+    },
+    "PersonalProgrammeRun": {
+      "type": "object",
+      "required": [
+        "id",
+        "anchorDate",
+        "timezone",
+        "state",
+        "programme",
+        "title",
+        "titleLocale"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "anchorDate": {
+          "type": "string",
+          "format": "date"
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "state": {
+          "const": "active"
+        },
+        "programme": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "uuid"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "titleLocale": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "PersonalStreamPage": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "type": "object",
+          "properties": {
+            "dateFrom": {
+              "type": "string",
+              "format": "date"
+            },
+            "dateUntil": {
+              "type": "string",
+              "format": "date"
+            },
+            "timezone": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "locale": {
+              "type": "string",
+              "maxLength": 35
+            }
+          },
+          "required": [
+            "dateFrom",
+            "dateUntil",
+            "timezone",
+            "locale"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/CalendarItem"
+          },
+          "xml": {
+            "name": "items",
+            "wrapped": true
+          }
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filterOptions": {
+          "$ref": "#/$defs/CalendarFilterOptions"
+        },
+        "temporalFilter": {
+          "type": "string",
+          "enum": [
+            "all",
+            "not_past",
+            "past",
+            "live"
+          ]
+        },
+        "programmeRuns": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/PersonalProgrammeRun"
+          },
+          "xml": {
+            "name": "programmeRuns",
+            "wrapped": true
+          }
+        },
+        "dayCounts": {
+          "type": "array",
+          "maxItems": 396,
+          "items": {
+            "$ref": "#/$defs/CalendarDayCount"
+          },
+          "description": "Present only when dayCounts=1 was requested; complete admitted viewer-window counts, including explicit zero days. Recomputed under current rights and selection."
+        }
+      },
+      "required": [
+        "window",
+        "items",
+        "nextCursor"
+      ],
+      "additionalProperties": false,
+      "xml": {
+        "name": "personalStreamPage"
+      }
+    },
+    "CatalogueCalendarPage": {
+      "type": "object",
+      "properties": {
+        "window": {
+          "type": "object",
+          "properties": {
+            "dateFrom": {
+              "type": "string",
+              "format": "date"
+            },
+            "dateUntil": {
+              "type": "string",
+              "format": "date"
+            },
+            "timezone": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "locale": {
+              "type": "string",
+              "maxLength": 35
+            }
+          },
+          "required": [
+            "dateFrom",
+            "dateUntil",
+            "timezone",
+            "locale"
+          ],
+          "additionalProperties": false
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/CalendarItem"
+          },
+          "xml": {
+            "name": "items",
+            "wrapped": true
+          }
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filterOptions": {
+          "$ref": "#/$defs/CalendarFilterOptions"
+        },
+        "temporalFilter": {
+          "type": "string",
+          "enum": [
+            "all",
+            "not_past",
+            "past",
+            "live"
+          ]
+        },
+        "matchedIdentities": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "dayCounts": {
+          "type": "array",
+          "maxItems": 396,
+          "items": {
+            "$ref": "#/$defs/CalendarDayCount"
+          },
+          "description": "Present only when dayCounts=1 was requested; complete admitted viewer-window counts, including explicit zero days. Recomputed under current rights and selection."
+        }
+      },
+      "required": [
+        "window",
+        "items",
+        "nextCursor",
+        "matchedIdentities"
+      ],
+      "additionalProperties": false,
+      "xml": {
+        "name": "catalogueCalendarPage"
+      }
+    },
+    "CalendarCover": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "slot": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 35
+        },
+        "alt": {
+          "type": "string"
+        },
+        "caption": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "credit": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "license": {
+          "type": "string"
+        },
+        "rightsHolder": {
+          "type": "string"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "requiredAttribution": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "creator": {
+                  "type": "string",
+                  "maxLength": 255
+                },
+                "sourceUrl": {
+                  "type": "string",
+                  "maxLength": 2048
+                },
+                "originalLicenseCode": {
+                  "type": "string",
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "creator",
+                "sourceUrl",
+                "originalLicenseCode"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "slot",
+        "locale",
+        "alt",
+        "caption",
+        "credit",
+        "license",
+        "rightsHolder",
+        "width",
+        "height",
+        "requiredAttribution"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarHistoryPage": {
+      "type": "object",
+      "properties": {
+        "calendar": {
+          "$ref": "#/$defs/CalendarPublication"
+        },
+        "items": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/CalendarItem"
+          },
+          "xml": {
+            "name": "items",
+            "wrapped": true
+          }
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "filterOptions": {
+          "$ref": "#/$defs/CalendarFilterOptions"
+        },
+        "temporalFilter": {
+          "const": "past"
+        },
+        "history": {
+          "type": "object",
+          "properties": {
+            "asOf": {
+              "type": "string",
+              "format": "date-time",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{6}Z$"
+            },
+            "timezone": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "locale": {
+              "type": "string",
+              "maxLength": 35
+            },
+            "order": {
+              "const": "start_desc"
+            }
+          },
+          "required": [
+            "asOf",
+            "timezone",
+            "locale",
+            "order"
+          ],
+          "additionalProperties": false
+        },
+        "previousCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "calendar",
+        "history",
+        "items",
+        "nextCursor",
+        "previousCursor",
+        "temporalFilter"
+      ],
+      "additionalProperties": false,
+      "xml": {
+        "name": "calendarHistoryPage"
+      }
+    },
+    "CatalogueItem": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "content",
+            "collection",
+            "publisher"
+          ]
+        },
+        "type": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "summary": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "titleLocale": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 35
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,19}$"
+        },
+        "categories": {
+          "type": "array",
+          "maxItems": 32,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "label": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "label"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "location": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "city": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "label",
+                "city"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "publisher": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "subscriberCount": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cover": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalendarCover"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "firstAppointment": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/CalendarTime"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locationType": {
+          "type": "string",
+          "enum": [
+            "physical",
+            "virtual",
+            "physicalAndVirtual"
+          ],
+          "description": "Known supported builtin event attendance mode. The assigned physical location remains separate and is not erased by selecting virtual."
+        },
+        "virtualLocationName": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 255
+        },
+        "virtualLocationUrl": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uri",
+          "maxLength": 2048
+        },
+        "visibility": {
+          "type": "string",
+          "enum": [
+            "public",
+            "registered",
+            "private"
+          ],
+          "description": "Audience of this independently admitted authored item; absent for publisher-only results."
+        },
+        "mainCollection": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "kind": {
+                  "const": "collection"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "titleLocale": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "kind",
+                "type",
+                "title",
+                "titleLocale"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Independently readable main collection navigation; null when absent or inaccessible. No private parent identity/title is returned."
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "type",
+        "title",
+        "summary",
+        "titleLocale",
+        "version",
+        "categories",
+        "location",
+        "publisher",
+        "subscriberCount",
+        "cover",
+        "firstAppointment"
+      ],
+      "additionalProperties": false
+    },
+    "CataloguePage": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "$ref": "#/$defs/CatalogueItem"
+          }
+        },
+        "total": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nextCursor": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 35
+        },
+        "totalIsLowerBound": {
+          "type": "boolean",
+          "description": "True when total is a capped lower bound; metadata only, without truncating result pages."
+        },
+        "page": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Selected numbered page, or null for cursor navigation; independent of the capped total."
+        },
+        "totalCap": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000000,
+          "description": "Configured cap on reported total metadata only."
+        }
+      },
+      "required": [
+        "items",
+        "total",
+        "nextCursor",
+        "locale",
+        "totalIsLowerBound",
+        "page",
+        "totalCap"
+      ],
+      "additionalProperties": false
+    },
+    "CalendarDayCount": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "date",
+        "count"
+      ],
+      "properties": {
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "description": "One current readable/filtered viewer-day total before pagination. DATE and UTC window truth is preserved; no hidden content or source identities."
+    }
+  }
+}

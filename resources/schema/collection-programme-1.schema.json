@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:collection-programme:1",
+  "title": "Reusable programme v1",
+  "type": "object",
+  "required": ["schema", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "urn:calendify:payload:collection-programme:1"},
+    "data": {
+      "type": "object",
+      "properties": {
+        "defaultView": {"enum": ["list", "month"]},
+        "extensions": {"type": "object"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

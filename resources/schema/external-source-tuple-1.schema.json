@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:external-source-tuple:1",
+  "title": "external-source-tuple persisted payload v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:external-source-tuple:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "source": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "entityKind": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 255
+          },
+          "maxItems": 16
+        },
+        "externalId": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "source",
+        "entityKind",
+        "scope",
+        "externalId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

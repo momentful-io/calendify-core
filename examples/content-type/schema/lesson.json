@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:example.lesson:1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:example.lesson:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "difficulty": {
+          "enum": [
+            "beginner",
+            "advanced"
+          ]
+        }
+      },
+      "required": [
+        "difficulty"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

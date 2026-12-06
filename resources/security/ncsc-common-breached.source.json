@@ -1,0 +1,18 @@
+{
+  "source_url": "https://raw.githubusercontent.com/danielmiessler/SecLists/1a7bb9127eca9e6ff2fc0301c597fe6e16a0cb56/Passwords/Common-Credentials/100k-most-used-passwords-NCSC.txt",
+  "source_revision": "1a7bb9127eca9e6ff2fc0301c597fe6e16a0cb56",
+  "source_sha256": "c2e5696882c603b76bb67a47ee970897e5a76fc4c3f5547abe3d0ca340c576e0",
+  "source_lines": 99840,
+  "ignored_empty_or_NUL_lines": 1,
+  "policy_eligible_unique": 46483,
+  "compiled_sha256": "372692b794c2c273992e705f5d512d85559e2e96f937b65f6b79cbedd1380cb2",
+  "compiled_entries": 97747,
+  "compiled_bytes": 6353555,
+  "license_url": "https://raw.githubusercontent.com/danielmiessler/SecLists/1a7bb9127eca9e6ff2fc0301c597fe6e16a0cb56/LICENSE",
+  "license_sha256": "3dbdc93d5f8829de0941744841730a09c106d0732e5ae0e98ca1d77be7ded66c",
+  "license": "MIT",
+  "origin": "SecLists NCSC common/breached password list; public security reference, no account records.",
+  "transform": "UTF-8 lines; exclude empty/NUL; ASCII lowercase; SHA-256 UTF-8; sorted unique lowercase hexadecimal lines. No trimming, Unicode normalization or network lookup of submitted passwords.",
+  "retrieved": "2026-10-26",
+  "limits": "Historical top-100k subset, not the complete or continuously updated HIBP corpus. Refresh during security/dependency maintenance; future password changes must use the same policy."
+}

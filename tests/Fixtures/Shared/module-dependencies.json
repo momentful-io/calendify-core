@@ -1,0 +1,78 @@
+{
+  "Access": [],
+  "Accounts": [
+    "Access"
+  ],
+  "Calendar": [
+    "Access",
+    "Accounts",
+    "Importing",
+    "Media",
+    "Personal",
+    "Publishing",
+    "Time"
+  ],
+  "Catalogue": [
+    "Access",
+    "Accounts",
+    "Calendar",
+    "Media",
+    "Personal",
+    "Publishing",
+    "Time"
+  ],
+  "Importing": [
+    "Access",
+    "Accounts",
+    "Calendar",
+    "Media",
+    "Publishing"
+  ],
+  "Media": [
+    "Access",
+    "Accounts",
+    "Publishing"
+  ],
+  "Operations": [
+    "Access",
+    "Accounts",
+    "Calendar",
+    "Publishing",
+    "Time"
+  ],
+  "Personal": [
+    "Access",
+    "Accounts",
+    "Calendar",
+    "Publishing",
+    "Time"
+  ],
+  "Privacy": [
+    "Access",
+    "Accounts",
+    "Media",
+    "Publishing"
+  ],
+  "Publishing": [
+    "Access",
+    "Accounts",
+    "Calendar",
+    "Catalogue",
+    "Media",
+    "Personal",
+    "Time"
+  ],
+  "Time": [],
+  "Shared": [
+    "Access",
+    "Accounts",
+    "Calendar",
+    "Catalogue",
+    "Importing",
+    "Media",
+    "Operations",
+    "Personal",
+    "Privacy",
+    "Publishing"
+  ]
+}

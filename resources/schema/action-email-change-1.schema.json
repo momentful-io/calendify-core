@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:action-email-change:1",
+  "type": "object",
+  "properties": {
+    "schema": {"const": "urn:calendify:payload:action-email-change:1"},
+    "data": {"type": "object", "properties": {"email": {"type": "string", "maxLength": 254}}, "required": ["email"], "additionalProperties": false}
+  },
+  "required": ["schema", "data"],
+  "additionalProperties": false
+}

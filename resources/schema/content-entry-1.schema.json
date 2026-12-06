@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:content-entry:1",
+  "title": "Relative programme entry v1",
+  "type": "object",
+  "required": ["schema", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "urn:calendify:payload:content-entry:1"},
+    "data": {
+      "type": "object",
+      "properties": {"extensions": {"type": "object"}},
+      "additionalProperties": false
+    }
+  }
+}

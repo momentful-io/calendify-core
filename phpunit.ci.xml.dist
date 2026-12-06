@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/13.0/phpunit.xsd"
+         bootstrap="tests/bootstrap-ci.php" cacheDirectory=".phpunit.cache/ci"
+         failOnWarning="true" failOnRisky="true" failOnDeprecation="true" failOnNotice="true" failOnPhpunitNotice="true" failOnSkipped="true">
+    <testsuites>
+        <testsuite name="ci">
+            <file>tests/Unit/Shared/IdentityTest.php</file>
+            <file>tests/Unit/Shared/StrictJsonTest.php</file>
+            <file>tests/Unit/Shared/ProductMetadataTest.php</file>
+            <file>tests/Unit/Shared/LibraryFailureDetailsTest.php</file>
+            <file>tests/Unit/Time/CivilTimeInputTest.php</file>
+            <file>tests/Unit/Time/FixedTimeDefinitionTest.php</file>
+            <file>tests/Unit/Time/LocalTimeResolverTest.php</file>
+            <file>tests/Unit/Time/ReadWindowTest.php</file>
+            <file>tests/Unit/Time/ViewerWindowTest.php</file>
+            <file>tests/Unit/Time/ApiCapabilityProblemTest.php</file>
+            <file>tests/Unit/Publishing/PublicationDraftDescriptorTest.php</file>
+            <file>tests/Unit/Publishing/PayloadValidatorTest.php</file>
+            <file>tests/Unit/Publishing/PublicationTextTest.php</file>
+            <file>tests/Unit/Publishing/TypeDataInputTest.php</file>
+        </testsuite>
+    </testsuites>
+    <source><include><directory>src</directory></include></source>
+</phpunit>

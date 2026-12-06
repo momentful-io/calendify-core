@@ -1,0 +1,16 @@
+<?php
+
+declare(strict_types=1);
+
+use Calendify\Core\Orchestration\CreatePublication;
+use Calendify\Core\Orchestration\Persistence\PublicationSourceLocks;
+use Calendify\Core\Orchestration\TransactionManager;
+use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
+
+/** Private building blocks of this area; they need no configuration. */
+return static function (ContainerConfigurator $container): void {
+    $services = $container->services()->defaults()->private()->autowire()->autoconfigure();
+    $services->set('calendify.core.orchestration.createpublication', CreatePublication::class)->private()->autowire()->autoconfigure()->args(['$publicationQueries' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.publishing.persistence.publicationqueries'), '$searchDocumentQueries' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.publishing.persistence.searchdocumentqueries'), '$assignments' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.publishing.publicationassignments'), '$ownershipQueries' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.accounts.persistence.ownershipqueries'), '$personalMarkWorkflow' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.personal.personalmarkworkflow'), '$collectionPeriods' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.publishing.time.collectionperiods'), '$classificationMaintenance' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.calendar.maintenance.classificationmaintenance'), '$candidatePreparation' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.calendar.maintenance.candidateorderpreparation'), '$operationLog' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.shared.log.operationlog'), '$authoredRuleWorkflow' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.publishing.time.authoredruleworkflow')]);
+    $services->set('calendify.core.orchestration.persistence.publicationsourcelocks', PublicationSourceLocks::class)->private()->autowire()->autoconfigure()->args(['$connection' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.connection')]);
+    $services->set('calendify.core.orchestration.transactionmanager', TransactionManager::class)->private()->autowire()->autoconfigure()->args(['$connection' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.connection'), '$operationScope' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.operation_scope'), '$operationLog' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.shared.log.operationlog'), '$candidateMaintenance' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.calendar.maintenance.candidateordermaintenance'), '$classificationMaintenance' => \Symfony\Component\DependencyInjection\Loader\Configurator\service('calendify.core.module.calendar.maintenance.classificationmaintenance')]);
+};

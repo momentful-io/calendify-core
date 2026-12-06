@@ -1,0 +1,15 @@
+/vendor/
+/var/
+/.phpunit.cache/
+/.php-cs-fixer.cache
+/examples/**/vendor/
+/examples/**/var/
+/examples/**/.php-cs-fixer.cache
+.env
+.env.*
+/AGENTS.md
+
+# Editor and operating-system files in any directory
+.idea/
+.vscode/
+.DS_Store

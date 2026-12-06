@@ -1,0 +1,49 @@
+name: Bug report
+description: Report a reproducible problem in Calendify Core.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data only. Do not paste credentials, tokens, personal data, private records or database dumps.
+        Report security vulnerabilities privately, not here. See the security policy of Momentful I/O.
+  - type: input
+    id: version
+    attributes:
+      label: Calendify Core version
+      placeholder: "0.0.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: PHP, Symfony and database versions
+      placeholder: "PHP 8.4.15, Symfony 7.4.25, MariaDB 11.4.9"
+    validations:
+      required: true
+  - type: textarea
+    id: configuration
+    attributes:
+      label: Relevant configuration
+      description: Enabled capabilities and options, for example calendar_reader, accounts or api. Remove all secrets.
+      render: yaml
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: The smallest synthetic reproduction.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the failure kind and public code (Failure::kind(), Failure::publicCode()) or the REST error code.
+    validations:
+      required: true

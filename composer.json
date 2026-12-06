@@ -1,0 +1,193 @@
+{
+    "name": "calendify/core",
+    "description": "Extensible Symfony bundle for creating and publishing temporal content such as calendars, events, schedules and programmes, with a PHP library API and an optional REST API",
+    "type": "symfony-bundle",
+    "keywords": [
+        "calendar",
+        "events",
+        "schedule",
+        "programme",
+        "temporal content",
+        "recurrence",
+        "icalendar",
+        "symfony",
+        "symfony-bundle",
+        "api-platform",
+        "momentful"
+    ],
+    "homepage": "https://calendify.org",
+    "license": "MPL-2.0",
+    "authors": [
+        {
+            "name": "Yoveno GmbH",
+            "homepage": "https://yoveno.com"
+        },
+        {
+            "name": "Calendify contributors",
+            "homepage": "https://github.com/momentful-io/calendify-core/graphs/contributors"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/momentful-io/calendify-core/issues",
+        "source": "https://github.com/momentful-io/calendify-core",
+        "docs": "https://github.com/momentful-io/calendify-core/tree/main/docs",
+        "security": "https://github.com/momentful-io/.github/blob/main/SECURITY.md"
+    },
+    "require": {
+        "doctrine/dbal": "^4.5.0",
+        "doctrine/migrations": "^3.9.8",
+        "ext-intl": "*",
+        "ext-json": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-sodium": "*",
+        "ext-xmlwriter": "*",
+        "lcobucci/jwt": "^5.6.1",
+        "opis/json-schema": "^2.6.0",
+        "php": ">=8.4",
+        "psr/cache": "^3.0.0",
+        "psr/clock": "^1.0.0",
+        "psr/log": "^3.0.2",
+        "sabre/vobject": "^5.0.0",
+        "symfony/cache": "^7.4.23 || ^8.2.0",
+        "symfony/clock": "^7.4.21 || ^8.2.0",
+        "symfony/config": "^7.4.23 || ^8.2.0",
+        "symfony/console": "^7.4.23 || ^8.2.0",
+        "symfony/dependency-injection": "^7.4.23 || ^8.2.0",
+        "symfony/framework-bundle": "^7.4.24 || ^8.2.0",
+        "symfony/http-foundation": "^7.4.25 || ^8.2.0",
+        "symfony/http-kernel": "^7.4.25 || ^8.2.0",
+        "symfony/intl": "^7.4.22 || ^8.2.0",
+        "symfony/lock": "^7.4.23 || ^8.2.0",
+        "symfony/password-hasher": "^7.4.8 || ^8.2.0",
+        "symfony/polyfill-mbstring": "1.43.*",
+        "symfony/rate-limiter": "^7.4.23 || ^8.2.0",
+        "symfony/uid": "^7.4.21 || ^8.2.0",
+        "symfony/validator": "^7.4.23 || ^8.2.0"
+    },
+    "require-dev": {
+        "api-platform/symfony": "^4.4.6 || ^5.0.10",
+        "friendsofphp/php-cs-fixer": "^3.95.27",
+        "knpuniversity/oauth2-client-bundle": "^2.20.2",
+        "league/oauth2-client": "^2.9.1",
+        "league/oauth2-facebook": "^2.2.0",
+        "league/oauth2-github": "^3.1.1",
+        "league/oauth2-google": "^5.0.0",
+        "phpmd/phpmd": "^2.15.0",
+        "phpstan/phpstan": "^2.3.2",
+        "phpunit/phpunit": "^13.4.4",
+        "symfony/dotenv": "^7.4.18 || ^8.2.0",
+        "symfony/security-bundle": "^7.4.23 || ^8.2.0",
+        "symfony/serializer": "^7.4.25 || ^8.2.0",
+        "symfony/yaml": "^7.4.23 || ^8.2.0"
+    },
+    "suggest": {
+        "api-platform/symfony": "Required for the optional REST API",
+        "ext-exif": "Required when enabling Media JPEG orientation handling",
+        "ext-gd": "Required for local CAPTCHA images and when enabling Media raster processing",
+        "ext-pdo_sqlite": "Required by the supplied CAPTCHA store",
+        "knpuniversity/oauth2-client-bundle": "Required for the optional social sign-in",
+        "league/oauth2-client": "Required by supplied League/Knp social-provider adapters",
+        "league/oauth2-facebook": "Required only when using the supplied Facebook social provider",
+        "league/oauth2-github": "Required only when using the supplied GitHub social provider",
+        "league/oauth2-google": "Required only when using the supplied Google social provider",
+        "symfony/dotenv": "Optional host process-configuration loading; Core does not read .env files",
+        "symfony/security-bundle": "Required by hosts enabling REST bearer authentication",
+        "symfony/serializer": "Required by hosts enabling JSON/XML REST serialization",
+        "symfony/yaml": "Optional host YAML configuration; Core ships PHP configuration"
+    },
+    "autoload": {
+        "psr-4": {
+            "Calendify\\Core\\": "src/",
+            "Calendify\\Core\\Migrations\\": "migrations/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Calendify\\Core\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "allow-plugins": false,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "source-fallback": false
+    },
+    "scripts": {
+        "lint": "find src tests migrations config examples -type d \\( -name vendor -o -name var \\) -prune -o -name '*.php' -type f -exec php -l {} + && php -l .php-cs-fixer.dist.php",
+        "test": "phpunit --testsuite unit",
+        "test:sql": "phpunit --testsuite integration",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "design": [
+            "@design:static",
+            "@test:architecture"
+        ],
+        "format-check": "php-cs-fixer fix --dry-run --diff",
+        "format": "php-cs-fixer fix",
+        "quality": [
+            "@lint",
+            "@test",
+            "@analyse",
+            "@design",
+            "@format-check",
+            "@composer validate --strict",
+            "@composer audit --locked"
+        ],
+        "test:architecture": "phpunit --testsuite architecture",
+        "ci": "php tests/ci.php",
+        "test:ci": "phpunit --configuration phpunit.ci.xml.dist --no-progress --log-junit .phpunit.cache/ci/unit.xml",
+        "design:static": "phpmd src,examples text phpmd.xml --exclude */vendor/*,*/var/*",
+        "release:sql": "php tests/release-sql.php"
+    },
+    "archive": {
+        "exclude": [
+            "/vendor",
+            "/**/vendor",
+            "/**/var",
+            "/.phpunit.cache",
+            "/.php-cs-fixer.cache",
+            "/var",
+            "/.idea",
+            "/.git"
+        ]
+    },
+    "conflict": {
+        "api-platform/symfony": "<4.4.6",
+        "guzzlehttp/guzzle": "<7.15.2 || >=8.0 <8.0.1",
+        "guzzlehttp/psr7": "<2.12.3",
+        "knpuniversity/oauth2-client-bundle": "<2.20.2",
+        "league/oauth2-client": "<2.9.1",
+        "league/oauth2-facebook": "<2.2.0",
+        "league/oauth2-github": "<3.1.1",
+        "league/oauth2-google": "<5.0.0",
+        "paragonie/random_compat": "<2.0",
+        "symfony/asset": ">=8.0 <8.2",
+        "symfony/dom-crawler": ">=8.0 <8.2",
+        "symfony/dotenv": "<7.4.18 || >=8.0 <8.2",
+        "symfony/error-handler": "<7.4.22 || >=8.0 <8.2",
+        "symfony/event-dispatcher": ">=8.0 <8.2",
+        "symfony/filesystem": "<7.4.23 || >=8.0 <8.2",
+        "symfony/finder": ">=8.0 <8.2",
+        "symfony/http-client": ">=8.0 <8.2",
+        "symfony/mime": ">=8.0 <8.2",
+        "symfony/options-resolver": ">=8.0 <8.2",
+        "symfony/process": "<7.4.5 || >=8.0 <8.2",
+        "symfony/property-access": ">=8.0 <8.2",
+        "symfony/property-info": ">=8.0 <8.2",
+        "symfony/routing": "<7.4.24 || >=8.0 <8.2",
+        "symfony/security-bundle": "<7.4.23 || >=8.0 <8.2",
+        "symfony/security-core": "<7.4.24 || >=8.0 <8.2",
+        "symfony/security-csrf": ">=8.0 <8.2",
+        "symfony/security-http": "<7.4.24 || >=8.0 <8.2",
+        "symfony/serializer": "<7.4.25 || >=8.0 <8.2",
+        "symfony/stopwatch": ">=8.0 <8.2",
+        "symfony/string": ">=8.0 <8.2",
+        "symfony/twig-bridge": ">=8.0 <8.2",
+        "symfony/type-info": ">=8.0 <8.2",
+        "symfony/var-dumper": ">=8.0 <8.2",
+        "symfony/var-exporter": ">=8.0 <8.2",
+        "symfony/web-link": ">=8.0 <8.2",
+        "symfony/yaml": "<7.4.23 || >=8.0 <8.2"
+    }
+}

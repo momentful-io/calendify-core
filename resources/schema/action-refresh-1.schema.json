@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:action-refresh:1",
+  "title": "action-refresh persisted payload v1",
+  "type": "object",
+  "properties": {
+    "schema": {"const": "urn:calendify:payload:action-refresh:1"},
+    "data": {"type": "object", "properties": {}, "required": [], "additionalProperties": false}
+  },
+  "required": ["schema", "data"],
+  "additionalProperties": false
+}

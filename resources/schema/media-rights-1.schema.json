@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:media-rights:1",
+  "title": "media-rights persisted payload v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:media-rights:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "cleared",
+            "restricted",
+            "unreviewed"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "rightsHolder": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "usageNotes": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "confirmedBy": {
+          "type": "string",
+          "maxLength": 36,
+          "minLength": 36,
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "confirmedAt": {
+          "type": "string",
+          "maxLength": 32,
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

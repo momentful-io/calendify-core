@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:link-substitute:1",
+  "title": "link-substitute persisted payload v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:link-substitute:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}

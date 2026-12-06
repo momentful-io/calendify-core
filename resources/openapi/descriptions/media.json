@@ -1,0 +1,7 @@
+{
+  "assetRead.description": "Current custody/management authority protects private attachment originals. Derived images additionally require current context/profile admission, readiness and cleared usage rights; they contain no source metadata. Responses are private/no-store. Asset-management reads accept only their documented scalar query fields, without duplicates or a GET body.",
+  "assetRead.response": "Authorized binary bytes",
+  "assetList.parameters.publisher": "Optional publisher UUID; current management/use authority is checked. Omit for the current account scope.",
+  "assetList.parameters.after": "Opaque asset UUID continuation from the preceding page.",
+  "assetList.parameters.limit": "Maximum entries per page; Core admission remains authoritative."
+}

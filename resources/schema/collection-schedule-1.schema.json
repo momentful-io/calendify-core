@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:calendify:payload:collection-schedule:1",
+  "title": "collection-schedule persisted payload v1",
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "urn:calendify:payload:collection-schedule:1"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "defaultView": {
+          "enum": [
+            "list",
+            "grid",
+            "calendar",
+            "weekly"
+          ]
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 2048,
+          "format": "uri"
+        },
+        "groupBy": {
+          "enum": [
+            "day",
+            "room",
+            "track"
+          ]
+        },
+        "extensions": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "maxLength": 96,
+            "pattern": "^[a-z][a-z0-9_-]*\\.[a-z][a-z0-9_.-]*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "type": "string",
+                "maxLength": 160,
+                "pattern": "^urn:[a-z0-9][a-z0-9:._-]+:[1-9][0-9]*$"
+              },
+              "data": {}
+            },
+            "required": [
+              "schema",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          "maxProperties": 16
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema",
+    "data"
+  ],
+  "additionalProperties": false
+}
