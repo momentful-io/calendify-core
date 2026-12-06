@@ -33,35 +33,35 @@ final class CsvFormatter implements PublicationFormatter
         }
         try {
             if (false === fputcsv(
-                    $stream,
-                    [
-                        'uid',
-                        'title',
-                        'shape',
-                        'start_date',
-                        'end_date_exclusive',
-                        'start_utc',
-                        'end_utc',
-                        'status',
-                        'type_available',
-                    ],
-                    escape: '',
-                )) {
+                $stream,
+                [
+                    'uid',
+                    'title',
+                    'shape',
+                    'start_date',
+                    'end_date_exclusive',
+                    'start_utc',
+                    'end_utc',
+                    'status',
+                    'type_available',
+                ],
+                escape: '',
+            )) {
                 throw new RuntimeException('CSV header could not be written.');
             }
             foreach ($snapshot->events as $event) {
                 $title = preg_match('/\A[\x00-\x20]*[=+@-]/', $event->title) ? "'" . $event->title : $event->title;
                 if (false === fputcsv($stream, [
-                        $event->uid,
-                        $title,
-                        $event->time->shape,
-                        $event->time->startDate,
-                        $event->time->endDate,
-                        $event->time->startUtc,
-                        $event->time->endUtc,
-                        $event->status ?? '',
-                        $event->typeAvailable ? '1' : '0',
-                    ], escape: '')) {
+                    $event->uid,
+                    $title,
+                    $event->time->shape,
+                    $event->time->startDate,
+                    $event->time->endDate,
+                    $event->time->startUtc,
+                    $event->time->endUtc,
+                    $event->status ?? '',
+                    $event->typeAvailable ? '1' : '0',
+                ], escape: '')) {
                     throw new RuntimeException('CSV event could not be written.');
                 }
             }
